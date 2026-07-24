@@ -1,717 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Roadmap Generator</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Beginner Roadmap Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --primary-color: #4361ee;
-            --secondary-color: #3f37c9;
-            --accent-color: #4895ef;
-            --light-color: #f8f9fa;
-            --dark-color: #212529;
-            --success-color: #4cc9f0;
-            --warning-color: #f72585;
-            --border-radius: 8px;
-            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
-            --text-color: #212529;
-            --bg-color: #f5f7fa;
-            --card-bg: white;
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #dbe4f0;
+            --danger: #dc2626;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         }
 
-        /* Dark Theme */
-        .theme-dark {
-            --primary-color: #7b2cbf;
-            --secondary-color: #5a189a;
-            --accent-color: #9d4edd;
-            --light-color: #343a40;
-            --dark-color: #f8f9fa;
-            --success-color: #38b000;
-            --warning-color: #ff006e;
-            --text-color: #f8f9fa;
-            --bg-color: #212529;
-            --card-bg: #343a40;
-        }
-
-        /* Nature Theme */
-        .theme-nature {
-            --primary-color: #2a9d8f;
-            --secondary-color: #264653;
-            --accent-color: #e9c46a;
-            --success-color: #2a9d8f;
-            --warning-color: #e76f51;
-            --text-color: #264653;
-            --bg-color: #f1faee;
-            --card-bg: white;
-        }
-
-        /* Sunset Theme */
-        .theme-sunset {
-            --primary-color: #ff7b00;
-            --secondary-color: #ff9500;
-            --accent-color: #ff5400;
-            --success-color: #00b4d8;
-            --warning-color: #ff006e;
-            --text-color: #03071e;
-            --bg-color: #fff0f3;
-            --card-bg: white;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            transition: var(--transition);
+            background: linear-gradient(135deg, #eef4ff, #f8fbff);
+            color: var(--text);
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 24px;
         }
 
         header {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 28px;
         }
 
         h1 {
             font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
         }
 
         .subtitle {
-            color: #6c757d;
-            font-size: 1.1rem;
+            color: var(--muted);
         }
 
-        .main-content {
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .panel {
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 22px;
+        }
+
+        .field-row {
             display: flex;
-            flex-direction: column;
-            gap: 2rem;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
         }
 
-        .input-section, .roadmap-section, .modal-content {
-            background: var(--card-bg);
-            color: var(--text-color);
-        }
-
-        .input-section {
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
-            text-align: center;
-        }
-
-        .input-group {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-            justify-content: center;
-        }
-
-        input[type="text"] {
-            padding: 0.8rem 1rem;
-            border: 1px solid #ddd;
-            border-radius: var(--border-radius);
-            font-size: 1rem;
-            width: 60%;
-            transition: var(--transition);
-            background-color: var(--card-bg);
-            color: var(--text-color);
-        }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 3px rgba(72, 149, 239, 0.2);
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font: inherit;
+            background: white;
+            color: var(--text);
         }
 
         button {
-            padding: 0.8rem 1.5rem;
             border: none;
-            border-radius: var(--border-radius);
-            font-size: 1rem;
-            font-weight: 500;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font: inherit;
+            font-weight: 600;
             cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
         }
 
         .btn-primary {
-            background-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
             color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--secondary-color);
         }
 
         .btn-secondary {
-            background-color: var(--card-bg);
-            color: var(--primary-color);
-            border: 1px solid var(--primary-color);
+            background: #eff6ff;
+            color: var(--primary);
         }
 
-        .btn-secondary:hover {
-            background-color: var(--light-color);
+        .btn-danger {
+            background: #fee2e2;
+            color: #991b1b;
         }
 
-        .btn-success {
-            background-color: var(--success-color);
-            color: white;
-        }
-
-        .btn-success:hover {
-            filter: brightness(90%);
-        }
-
-        .btn-warning {
-            background-color: var(--warning-color);
-            color: white;
-        }
-
-        .btn-warning:hover {
-            filter: brightness(90%);
-        }
-
-        .roadmap-section {
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
-            display: none;
-        }
-
-        .roadmap-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .roadmap-content {
-            background: var(--light-color);
-            padding: 1.5rem;
-            border-radius: var(--border-radius);
+        .result-box {
+            margin-top: 16px;
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 14px;
+            background: #f9fbff;
             white-space: pre-wrap;
-            font-family: 'Courier New', monospace;
-            max-height: 500px;
-            overflow-y: auto;
-            color: var(--text-color);
+            line-height: 1.8;
         }
 
-        .action-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-            justify-content: center;
+        .tutorial-list {
+            margin-top: 16px;
+            padding-left: 18px;
         }
 
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            padding: 2rem;
-            border-radius: var(--border-radius);
-            width: 90%;
-            max-width: 600px;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .close-modal {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--text-color);
-        }
-
-        .rating-section {
-            margin-top: 1.5rem;
-            text-align: center;
-        }
-
-        .stars {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            margin: 1rem 0;
-        }
-
-        .star {
-            font-size: 2rem;
-            color: #ddd;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .star:hover, .star.active {
-            color: #ffc107;
+        .tutorial-list li {
+            margin-bottom: 10px;
         }
 
         .loader {
             display: none;
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid var(--primary-color);
+            width: 38px;
+            height: 38px;
+            border: 4px solid #dfe7f6;
+            border-top: 4px solid var(--primary);
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
             animation: spin 1s linear infinite;
-            margin: 1rem auto;
+            margin-top: 12px;
         }
 
-        .error-message {
-            color: var(--warning-color);
-            margin-top: 1rem;
+        .status {
+            margin-top: 12px;
+            color: #0f766e;
+            font-weight: 600;
+        }
+
+        .error {
+            margin-top: 12px;
+            color: var(--danger);
             display: none;
-        }
-
-        .theme-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: var(--card-bg);
-            padding: 0.5rem;
-            border-radius: 50%;
-            box-shadow: var(--box-shadow);
-            cursor: pointer;
-        }
-
-        .theme-options {
-            position: fixed;
-            top: 70px;
-            right: 20px;
-            background: var(--card-bg);
-            padding: 1rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
-            display: none;
-            flex-direction: column;
-            gap: 0.5rem;
-            z-index: 1000;
-        }
-
-        .theme-option {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-
-        .theme-option:hover {
-            transform: scale(1.1);
-        }
-
-        .theme-option.active {
-            border-color: var(--text-color);
-        }
-
-        #default-theme {
-            background: linear-gradient(135deg, #4361ee, #4895ef);
-        }
-
-        #dark-theme {
-            background: linear-gradient(135deg, #7b2cbf, #9d4edd);
-        }
-
-        #nature-theme {
-            background: linear-gradient(135deg, #2a9d8f, #e9c46a);
-        }
-
-        #sunset-theme {
-            background: linear-gradient(135deg, #ff7b00, #ff5400);
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        footer {
-            text-align: center;
-            margin-top: 3rem;
-            color: #6c757d;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .input-group, .action-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            input[type="text"] {
-                width: 100%;
-            }
-
-            button {
-                width: 100%;
-            }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-<body class="theme-default">
-    <!-- Theme Toggle Button -->
-    <div class="theme-toggle" id="theme-toggle">
-        <i class="fas fa-palette" style="color: var(--primary-color);"></i>
-    </div>
-    
-    <!-- Theme Options -->
-    <div class="theme-options" id="theme-options">
-        <div class="theme-option active" id="default-theme" data-theme="default"></div>
-        <div class="theme-option" id="dark-theme" data-theme="dark"></div>
-        <div class="theme-option" id="nature-theme" data-theme="nature"></div>
-        <div class="theme-option" id="sunset-theme" data-theme="sunset"></div>
-    </div>
-
+<body>
     <div class="container">
         <header>
-            <h1>AI Roadmap Generator</h1>
-            <p class="subtitle">Get a personalized learning path for any topic you're interested in</p>
+            <h1>AI Beginner Roadmap Guide</h1>
+            <p class="subtitle">Generate a beginner-friendly AI learning roadmap and discover popular YouTube tutorial channels.</p>
         </header>
 
-        <div class="main-content">
-            <div class="input-section">
-                <p>Enter your area of interest and we'll generate a step-by-step learning roadmap for you</p>
-                <div class="input-group">
-                    <input type="text" id="interest-input" placeholder="e.g. Machine Learning, Web Development, Digital Marketing...">
-                    <button class="btn-primary" id="generate-btn">
-                        <i class="fas fa-road"></i> Generate Roadmap
-                    </button>
+        <div class="grid">
+            <section class="panel">
+                <h3>Account Access</h3>
+                <div class="field-row">
+                    <input id="username" type="text" placeholder="Username" />
+                </div>
+                <div class="field-row">
+                    <input id="password" type="password" placeholder="Password" />
+                </div>
+                <div class="field-row">
+                    <button class="btn-primary" id="register-btn">Register</button>
+                    <button class="btn-secondary" id="login-btn">Login</button>
+                    <button class="btn-danger" id="logout-btn">Logout</button>
+                </div>
+                <div class="status" id="auth-status">Not logged in</div>
+                <div class="error" id="auth-error"></div>
+
+                <label for="topic" style="margin-top: 22px; display:block;"><strong>Choose your learning goal</strong></label>
+                <div class="field-row">
+                    <input id="topic" type="text" placeholder="Example: Python, Machine Learning, LLM, Prompt Engineering" />
+                </div>
+
+                <label for="level" style="margin-top: 16px; display: block;"><strong>Current level</strong></label>
+                <div class="field-row">
+                    <select id="level">
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+                </div>
+
+                <div class="field-row">
+                    <button class="btn-primary" id="generate-btn">Generate Roadmap</button>
                 </div>
                 <div class="loader" id="loader"></div>
-                <div class="error-message" id="error-message"></div>
-            </div>
+                <div class="error" id="error-message"></div>
+            </section>
 
-            <div class="roadmap-section" id="roadmap-section">
-                <div class="roadmap-header">
-                    <h2>Your Learning Roadmap</h2>
-                </div>
-                <div class="roadmap-content" id="roadmap-content"></div>
-                <div class="action-buttons">
-                    <button class="btn-success" id="save-btn">
-                        <i class="fas fa-save"></i> Save Roadmap
-                    </button>
-                    <button class="btn-warning" id="preview-btn">
-                        <i class="fas fa-eye"></i> Preview & Rate
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <footer>
-            <p>© 2026 AI Roadmap Generator | Powered by Blog_Generated AI</p>
-        </footer>
-    </div>
-
-    <!-- Preview Modal -->
-    <div class="modal" id="preview-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Preview & Rate Your Roadmap</h2>
-                <button class="close-modal" id="close-modal">&times;</button>
-            </div>
-            <div class="roadmap-content" id="modal-roadmap-content"></div>
-            <div class="rating-section">
-                <h3>How would you rate this roadmap?</h3>
-                <div class="stars">
-                    <span class="star" data-rating="1"><i class="fas fa-star"></i></span>
-                    <span class="star" data-rating="2"><i class="fas fa-star"></i></span>
-                    <span class="star" data-rating="3"><i class="fas fa-star"></i></span>
-                    <span class="star" data-rating="4"><i class="fas fa-star"></i></span>
-                    <span class="star" data-rating="5"><i class="fas fa-star"></i></span>
-                </div>
-                <button class="btn-primary" id="submit-rating">Submit Rating</button>
-            </div>
+            <section class="panel">
+                <h3>Roadmap Result</h3>
+                <div class="result-box" id="response-box">Your roadmap will appear here.</div>
+                <h3 style="margin-top: 18px;">Top YouTube Channels</h3>
+                <ul class="tutorial-list" id="tutorial-list"></ul>
+            </section>
         </div>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const generateBtn = document.getElementById('generate-btn');
-            const interestInput = document.getElementById('interest-input');
-            const roadmapSection = document.getElementById('roadmap-section');
-            const roadmapContent = document.getElementById('roadmap-content');
-            const saveBtn = document.getElementById('save-btn');
-            const previewBtn = document.getElementById('preview-btn');
-            const previewModal = document.getElementById('preview-modal');
-            const closeModal = document.getElementById('close-modal');
-            const modalRoadmapContent = document.getElementById('modal-roadmap-content');
-            const stars = document.querySelectorAll('.star');
-            const submitRating = document.getElementById('submit-rating');
-            const loader = document.getElementById('loader');
-            const errorMessage = document.getElementById('error-message');
-            const themeToggle = document.getElementById('theme-toggle');
-            const themeOptions = document.getElementById('theme-options');
-            const themeButtons = document.querySelectorAll('.theme-option');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const registerBtn = document.getElementById('register-btn');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const authStatus = document.getElementById('auth-status');
+        const authError = document.getElementById('auth-error');
+        const topicInput = document.getElementById('topic');
+        const levelInput = document.getElementById('level');
+        const generateBtn = document.getElementById('generate-btn');
+        const responseBox = document.getElementById('response-box');
+        const tutorialList = document.getElementById('tutorial-list');
+        const loader = document.getElementById('loader');
+        const errorMessage = document.getElementById('error-message');
 
-            let currentRating = 0;
-            let currentRoadmap = '';
-
-            function buildLocalRoadmap(interest) {
-                const lowerInterest = interest.toLowerCase();
-                const baseSteps = [
-                    `Start with the fundamentals of ${interest}`,
-                    `Practice one hands-on project each week`,
-                    `Use the right tools and tutorials to reinforce your understanding`,
-                    `Review your progress and build a portfolio-friendly project`,
-                    `Test your skills with a final mini challenge or capstone`
-                ];
-
-                if (lowerInterest.includes('machine') || lowerInterest.includes('ai')) {
-                    return [
-                        `Learn Python basics and core ${interest} terminology`,
-                        `Understand key concepts, data flow, and model evaluation`,
-                        `Practice with small projects and guided labs`,
-                        `Build a portfolio-ready demo using real data`,
-                        `Review outcomes and document your learning journey`
-                    ];
-                }
-
-                if (lowerInterest.includes('web')) {
-                    return [
-                        `Master HTML, CSS, and JavaScript foundations`,
-                        `Build responsive pages and UI components`,
-                        `Practice API integration and basic deployment`,
-                        `Create a small full-stack project`,
-                        `Refine your project and publish it as a portfolio piece`
-                    ];
-                }
-
-                if (lowerInterest.includes('marketing')) {
-                    return [
-                        `Learn digital marketing fundamentals and audience targeting`,
-                        `Study content strategy, SEO, and campaign planning`,
-                        `Use analytics tools to track performance`,
-                        `Create a sample marketing campaign`,
-                        `Measure results and improve your strategy`
-                    ];
-                }
-
-                return baseSteps;
+        async function api(method, endpoint, body = null) {
+            const options = {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+            };
+            if (body) options.body = JSON.stringify(body);
+            const response = await fetch(endpoint, options);
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || 'Request failed');
             }
+            return data;
+        }
 
-            // Theme switching functionality
-            themeToggle.addEventListener('click', function() {
-                themeOptions.style.display = themeOptions.style.display === 'flex' ? 'none' : 'flex';
-            });
+        function showLoading(show) {
+            loader.style.display = show ? 'block' : 'none';
+        }
 
-            themeButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const theme = this.getAttribute('data-theme');
-                    
-                    // Update body class
-                    document.body.className = `theme-${theme}`;
-                    
-                    // Update active button
-                    themeButtons.forEach(btn => btn.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    // Close options
-                    themeOptions.style.display = 'none';
-                    
-                    // Save preference to localStorage
-                    localStorage.setItem('selectedTheme', theme);
-                });
-            });
+        function showError(id, text) {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.style.display = 'block';
+        }
 
-            // Load saved theme preference
-            const savedTheme = localStorage.getItem('selectedTheme') || 'default';
-            document.body.className = `theme-${savedTheme}`;
-            document.querySelector(`[data-theme="${savedTheme}"]`).classList.add('active');
+        function clearError(id) {
+            const el = document.getElementById(id);
+            el.textContent = '';
+            el.style.display = 'none';
+        }
 
-            // Generate roadmap
-            generateBtn.addEventListener('click', function() {
-                const interest = interestInput.value.trim();
-                
-                if (!interest) {
-                    showError('Please enter your area of interest');
-                    return;
-                }
-
-                clearError();
-                showLoading(true);
-
-                try {
-                    const roadmapSteps = buildLocalRoadmap(interest);
-                    const roadmapText = [
-                        `Roadmap for: ${interest}`,
-                        '',
-                        ...roadmapSteps.map((step, index) => `${index + 1}. ${step}`)
-                    ].join('\n');
-
-                    currentRoadmap = roadmapText;
-                    roadmapContent.textContent = currentRoadmap;
-                    roadmapSection.style.display = 'block';
-                    roadmapSection.scrollIntoView({ behavior: 'smooth' });
-
-                } catch (error) {
-                    console.error('Error:', error);
-                    showError(error.message || 'Failed to generate roadmap. Please try again.');
-                } finally {
-                    showLoading(false);
-                }
-            });
-
-            // Save roadmap
-            saveBtn.addEventListener('click', function() {
-                if (!currentRoadmap) {
-                    showError('No roadmap to save');
-                    return;
-                }
-
-                try {
-                    const blob = new Blob([currentRoadmap], { type: 'text/plain' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `roadmap-${new Date().toISOString().slice(0,10)}.txt`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-
-                    // Show success message
-                    const originalText = saveBtn.innerHTML;
-                    saveBtn.innerHTML = '<i class="fas fa-check"></i> Saved!';
-                    setTimeout(() => {
-                        saveBtn.innerHTML = originalText;
-                    }, 2000);
-                } catch (e) {
-                    showError('Failed to save roadmap');
-                    console.error(e);
-                }
-            });
-
-            // Preview roadmap
-            previewBtn.addEventListener('click', function() {
-                if (!currentRoadmap) {
-                    showError('No roadmap to preview');
-                    return;
-                }
-
-                modalRoadmapContent.textContent = currentRoadmap;
-                previewModal.style.display = 'flex';
-            });
-
-            // Close modal
-            closeModal.addEventListener('click', function() {
-                previewModal.style.display = 'none';
-            });
-
-            // Star rating
-            stars.forEach(star => {
-                star.addEventListener('click', function() {
-                    const rating = parseInt(this.getAttribute('data-rating'));
-                    currentRating = rating;
-                    
-                    // Update star display
-                    stars.forEach((s, index) => {
-                        if (index < rating) {
-                            s.classList.add('active');
-                        } else {
-                            s.classList.remove('active');
-                        }
-                    });
-                });
-            });
-
-            // Submit rating
-            submitRating.addEventListener('click', function() {
-                if (currentRating === 0) {
-                    alert('Please select a rating');
-                    return;
-                }
-
-                // In a real app, you would send this to the server
-                alert(`Thank you for your ${currentRating}-star rating!`);
-                previewModal.style.display = 'none';
-                currentRating = 0;
-                
-                // Reset stars
-                stars.forEach(star => {
-                    star.classList.remove('active');
-                });
-            });
-
-            // Close modal when clicking outside
-            previewModal.addEventListener('click', function(e) {
-                if (e.target === previewModal) {
-                    previewModal.style.display = 'none';
-                }
-            });
-
-            // Close theme options when clicking outside
-            document.addEventListener('click', function(e) {
-                if (!themeToggle.contains(e.target) && !themeOptions.contains(e.target)) {
-                    themeOptions.style.display = 'none';
-                }
-            });
-
-            // Helper functions
-            function showLoading(show) {
-                if (show) {
-                    loader.style.display = 'block';
-                    generateBtn.disabled = true;
-                    generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+        async function refreshSession() {
+            try {
+                const data = await fetch('http://127.0.0.1:5000/api/me', { credentials: 'include' });
+                const json = await data.json();
+                if (json.authenticated) {
+                    authStatus.textContent = `Logged in as ${json.username}`;
                 } else {
-                    loader.style.display = 'none';
-                    generateBtn.disabled = false;
-                    generateBtn.innerHTML = '<i class="fas fa-road"></i> Generate Roadmap';
+                    authStatus.textContent = 'Not logged in';
                 }
+            } catch {
+                authStatus.textContent = 'Not logged in';
             }
+        }
 
-            function showError(message) {
-                errorMessage.textContent = message;
-                errorMessage.style.display = 'block';
+        registerBtn.addEventListener('click', async () => {
+            clearError('auth-error');
+            try {
+                const data = await api('POST', 'http://127.0.0.1:5000/api/register', {
+                    username: usernameInput.value.trim(),
+                    password: passwordInput.value.trim(),
+                });
+                authStatus.textContent = `Registered and logged in as ${data.username}`;
+            } catch (err) {
+                showError('auth-error', err.message);
             }
-
-            function clearError() {
-                errorMessage.textContent = '';
-                errorMessage.style.display = 'none';
-            }
-
-            // Allow pressing Enter in the input field to generate
-            interestInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    generateBtn.click();
-                }
-            });
         });
+
+        loginBtn.addEventListener('click', async () => {
+            clearError('auth-error');
+            try {
+                const data = await api('POST', 'http://127.0.0.1:5000/api/login', {
+                    username: usernameInput.value.trim(),
+                    password: passwordInput.value.trim(),
+                });
+                authStatus.textContent = `Logged in as ${data.username}`;
+            } catch (err) {
+                showError('auth-error', err.message);
+            }
+        });
+
+        logoutBtn.addEventListener('click', async () => {
+            clearError('auth-error');
+            try {
+                const data = await api('POST', 'http://127.0.0.1:5000/api/logout');
+                authStatus.textContent = data.message;
+            } catch (err) {
+                showError('auth-error', err.message);
+            }
+        });
+
+        generateBtn.addEventListener('click', async () => {
+            const topic = topicInput.value.trim();
+            const level = levelInput.value;
+
+            if (!topic) {
+                showError('error-message', 'Please enter your AI learning topic.');
+                return;
+            }
+
+            clearError('error-message');
+            showLoading(true);
+            responseBox.textContent = 'Generating roadmap...';
+            tutorialList.innerHTML = '';
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/api/roadmap', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ topic, level })
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || 'Unable to generate roadmap');
+                }
+
+                const roadmapText = [
+                    `Topic: ${data.topic}`,
+                    `Level: ${data.level}`,
+                    '',
+                    'Roadmap:',
+                    ...data.roadmap.map((item, index) => `${index + 1}. ${item}`),
+                    '',
+                    data.summary,
+                ].join('\n');
+
+                responseBox.textContent = roadmapText;
+                data.tutorials.forEach((item) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${item.name}</strong> — Views: ${item.views} | Likes: ${item.likes}<br>${item.reason}<br><a href="${item.url}" target="_blank" rel="noreferrer">Open Link</a>`;
+                    tutorialList.appendChild(li);
+                });
+            } catch (err) {
+                showError('error-message', err.message || 'Request failed.');
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        refreshSession();
     </script>
 </body>
 </html>

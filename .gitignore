@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Local environment and runtime data
+.env
+.env.*
+!.env.example
+users.db
+
+# OS/editor
+.DS_Store
