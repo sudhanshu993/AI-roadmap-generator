@@ -223,6 +223,7 @@
         const tutorialList = document.getElementById('tutorial-list');
         const loader = document.getElementById('loader');
         const errorMessage = document.getElementById('error-message');
+        const apiBase = window.location.port === '8000' ? 'http://127.0.0.1:5000' : '';
 
         async function api(method, endpoint, body = null) {
             const options = {
@@ -231,7 +232,7 @@
                 credentials: 'include',
             };
             if (body) options.body = JSON.stringify(body);
-            const response = await fetch(endpoint, options);
+            const response = await fetch(`${apiBase}${endpoint}`, options);
             const data = await response.json();
             if (!response.ok) {
                 throw new Error(data.error || 'Request failed');
@@ -257,7 +258,7 @@
 
         async function refreshSession() {
             try {
-                const data = await fetch('http://127.0.0.1:5000/api/me', { credentials: 'include' });
+                const data = await fetch(`${apiBase}/api/me`, { credentials: 'include' });
                 const json = await data.json();
                 if (json.authenticated) {
                     authStatus.textContent = `Logged in as ${json.username}`;
@@ -272,7 +273,7 @@
         registerBtn.addEventListener('click', async () => {
             clearError('auth-error');
             try {
-                const data = await api('POST', 'http://127.0.0.1:5000/api/register', {
+                const data = await api('POST', '/api/register', {
                     username: usernameInput.value.trim(),
                     password: passwordInput.value.trim(),
                 });
@@ -285,7 +286,7 @@
         loginBtn.addEventListener('click', async () => {
             clearError('auth-error');
             try {
-                const data = await api('POST', 'http://127.0.0.1:5000/api/login', {
+                const data = await api('POST', '/api/login', {
                     username: usernameInput.value.trim(),
                     password: passwordInput.value.trim(),
                 });
@@ -298,7 +299,7 @@
         logoutBtn.addEventListener('click', async () => {
             clearError('auth-error');
             try {
-                const data = await api('POST', 'http://127.0.0.1:5000/api/logout');
+                const data = await api('POST', '/api/logout');
                 authStatus.textContent = data.message;
             } catch (err) {
                 showError('auth-error', err.message);
@@ -320,7 +321,7 @@
             tutorialList.innerHTML = '';
 
             try {
-                const response = await fetch('http://127.0.0.1:5000/api/roadmap', {
+                const response = await fetch(`${apiBase}/api/roadmap`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     credentials: 'include',

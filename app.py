@@ -8,12 +8,17 @@ from typing import Dict, List
 
 import requests
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request, session
+from flask import Flask, jsonify, request, send_file, session
 from flask_cors import CORS
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "users.db"
-load_dotenv(BASE_DIR / ".env")
+env_path = BASE_DIR / ".env"
+if env_path.exists():
+    try:
+        load_dotenv(env_path)
+    except UnicodeDecodeError:
+        pass
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "dev-secret-key")
@@ -225,7 +230,7 @@ def health():
 
 @app.get("/")
 def root():
-    return jsonify({"message": "AI Beginner Roadmap API is running", "status": "ok"})
+    return send_file(BASE_DIR / "index.html", mimetype="text/html")
 
 
 @app.get("/api/me")
