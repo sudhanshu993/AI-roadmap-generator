@@ -11,20 +11,40 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify, request, send_file, session
 from flask_cors import CORS
 
+from secure_config import get_optional_env
+
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "users.db"
 env_path = BASE_DIR / ".env"
 if env_path.exists():
     try:
-        load_dotenv(env_path)
+        load_dotenv(env_path, override=False)
     except UnicodeDecodeError:
         pass
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY", "dev-secret-key")
-CORS(app, supports_credentials=True, origins=["http://localhost:8000", "http://127.0.0.1:8000"])
+app.config.update(
+    SECRET_KEY=get_optional_env("SECRET_KEY", "change-me-in-production"),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.getenv("RAILWAY_ENVIRONMENT") is not None,
+    JSON_SORT_KEYS=False,
+)
+app.secret_key = app.config["SECRET_KEY"]
 
-YOUTUBE_API_KEY = (os.getenv("YOUTUBE_API_KEY") or "").strip()
+allowed_origins = [
+    origin.strip()
+    for origin in get_optional_env("ALLOWED_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000").split(",")
+    if origin.strip()
+]
+CORS(app, supports_credentials=True, origins=allowed_origins)
+
+
+def get_youtube_api_key() -> str:
+    return get_optional_env("YOUTUBE_API_KEY")
+
+
+YOUTUBE_API_KEY = get_youtube_api_key()
 
 POPULAR_CHANNELS = {
     "python": [
@@ -189,7 +209,8 @@ def get_top_channels(topic: str) -> List[dict]:
 
 
 def fetch_youtube_results(topic: str) -> List[dict]:
-    if not YOUTUBE_API_KEY:
+    api_key = get_youtube_api_key()
+    if not api_key:
         return []
 
     try:
@@ -200,7 +221,7 @@ def fetch_youtube_results(topic: str) -> List[dict]:
                 "q": f"{topic} beginner tutorial",
                 "maxResults": 5,
                 "type": "video",
-                "key": YOUTUBE_API_KEY,
+                "key": api_key,
             },
             timeout=10,
         )
