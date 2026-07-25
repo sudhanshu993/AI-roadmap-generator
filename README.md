@@ -11,11 +11,14 @@ A simple Flask app that helps beginners explore an AI learning roadmap and disco
 ## Run locally
 ```bash
 pip install -r requirements.txt
-python app.py
+python main.py
 ```
 
 ## Deploy on Railway
 1. Connect this GitHub repository to Railway.
 2. Set the build command to `pip install -r requirements.txt`.
-3. Set the start command to `python app.py`.
+3. Railway will use the Procfile entry `web: gunicorn main:app --bind 0.0.0.0:${PORT:-5000}`.
 4. Add environment variables such as `SECRET_KEY` and `YOUTUBE_API_KEY`.
+
+## What is a Procfile?
+A Procfile tells deployment platforms like Railway which process to start for your app. For this project, the `web` process runs the Flask app so it is reachable over the internet.
